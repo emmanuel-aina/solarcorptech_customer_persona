@@ -507,4 +507,27 @@
 </script>
 
 </body>
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.11.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyA5wOk3UEW-syt9jeej_IMtBAkyMguqTYw",
+    authDomain: "solarcorp-ac708.firebaseapp.com",
+    projectId: "solarcorp-ac708",
+    storageBucket: "solarcorp-ac708.firebasestorage.app",
+    messagingSenderId: "793910558368",
+    appId: "1:793910558368:web:b8a324e7a0e9b3146cd3c5",
+    measurementId: "G-6CBSXCNKJJ"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
 </html>
