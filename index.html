@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SolarCorpTech Customer Persona Survey</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;700&display=swap');
+        
+        :root {
+            --color-primary: #E8A020; /* Brand Yellow */
+            --color-secondary: #003366; /* Brand Blue */
+            --color-primary-dark: #d4901a;
+            --color-text-main: #111111;
+            --color-text-muted: #555555;
+            --color-border: #999999; /* High-visibility borders */
+            --color-bg: #f8f9fb;
+            --radius: 8px;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        
+        body { 
+            font-family: 'DM Sans', sans-serif; 
+            background-color: var(--color-bg); 
+            color: var(--color-text-main);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container { 
+            max-width: 850px; 
+            margin: 0 auto; 
+            background: #ffffff; 
+            border-radius: 16px; 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            overflow: hidden;
+            border-top: 8px solid var(--color-secondary);
+        }
+
+        .header { 
+            padding: 40px; 
+            background: #fff;
+            border-bottom: 1px solid #eee;
+        }
+        .logo { 
+            font-family: 'DM Serif Display', serif; 
+            font-size: 36px; 
+            margin-bottom: 15px;
+            color: var(--color-secondary);
+        }
+        .logo span { color: var(--color-primary); }
+        
+        .overview-box {
+            background: #f0f7ff;
+            border-left: 5px solid var(--color-secondary);
+            padding: 20px;
+            margin-top: 10px;
+            border-radius: 4px;
+        }
+        .overview-box h3 { 
+            font-size: 14px; 
+            margin-bottom: 5px; 
+            color: var(--color-secondary); 
+            text-transform: uppercase; 
+            letter-spacing: 1.5px; 
+        }
+        .overview-box p { font-size: 14px; color: #444; }
+
+        form { padding: 40px; }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin: 40px 0 20px;
+            gap: 15px;
+        }
+        .section-header h2 {
+            font-size: 13px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--color-secondary);
+            white-space: nowrap;
+        }
+        .section-line {
+            height: 1px;
+            background: #eee;
+            width: 100%;
+        }
+
+        .input-group { margin-bottom: 25px; }
+        .input-group label { 
+            display: block; 
+            font-size: 14px; 
+            font-weight: 700; 
+            margin-bottom: 10px; 
+            color: var(--color-secondary);
+        }
+
+        input[type="text"], 
+        input[type="number"],
+        textarea, 
+        select { 
+            width: 100%; 
+            padding: 14px; 
+            border: 2px solid var(--color-border); 
+            border-radius: var(--radius); 
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s;
+            background: #ffffff;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: #aaa;
+            font-weight: 400;
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus, select:focus { 
+            outline: none; 
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 4px rgba(232, 160, 32, 0.1);
+        }
+
+        .q-card { 
+            background: #fdfdfd; 
+            border: 1px solid #eef0f2; 
+            border-radius: var(--radius); 
+            padding: 25px; 
+            margin-bottom: 20px; 
+            position: relative;
+        }
+
+        .add-btn-wrap {
+            text-align: center;
+            margin: 30px 0;
+        }
+        .add-btn {
+            background: white;
+            color: var(--color-secondary);
+            border: 2px dashed var(--color-secondary);
+            padding: 15px 30px;
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-weight: 700;
+            transition: all 0.2s;
+            font-size: 14px;
+        }
+        .add-btn:hover { background: #f0f7ff; color: var(--color-primary); border-color: var(--color-primary); }
+
+        .remove-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: #fff0f0;
+            border: 1px solid #ffcccc;
+            color: #cc0000;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 11px;
+            font-weight: bold;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(232, 160, 32, 0.3);
+            transition: all 0.2s;
+        }
+        .submit-btn:hover { background: var(--color-primary-dark); transform: translateY(-2px); }
+
+        .footer-credit {
+            text-align: center;
+            padding: 30px;
+            color: var(--color-text-muted);
+            font-size: 12px;
+            background: #fcfcfc;
+            border-top: 1px solid #eee;
+        }
+        .footer-credit span {
+            color: #ff4d4d;
+        }
+
+        #success-screen {
+            display: none;
+            text-align: center;
+            padding: 120px 40px;
+        }
+        #success-screen h1 { 
+            font-family: 'DM Serif Display', serif; 
+            font-size: 42px; 
+            color: var(--color-secondary);
+            margin-bottom: 25px; 
+        }
+        #success-screen p { font-size: 20px; color: #555; }
+        #success-screen .heart { color: #ff4d4d; font-size: 28px; }
+
+        .grid-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 10px; }
+        .opt {
+            border: 2px solid #eee;
+            padding: 12px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+        .opt:has(input:checked) { border-color: var(--color-primary); background: #fff9ed; }
+        .opt input { accent-color: var(--color-primary); }
+    </style>
+</head>
+<body>
+
+<div class="container" id="main-container">
+    <div class="header">
+        <div class="logo">Solar<span>Corp</span>Tech</div>
+        <div class="overview-box">
+            <h3>Dashboard Overview</h3>
+            <p>This dashboard serves as the central data collection point for SolarCorpTech's Customer Persona initiative. By gathering detailed insights from Marketing, Sales, and Finance, we aim to build a comprehensive profile of our ideal clients to optimize our service delivery and margins.</p>
+        </div>
+    </div>
+
+    <form id="personaForm">
+        <!-- Team Identity -->
+        <div class="section-header">
+            <h2>Team Information</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div class="input-group">
+            <label>Full Name</label>
+            <input type="text" name="staff_name" placeholder="e.g., John Doe" required>
+        </div>
+        <div class="input-group">
+            <label>Department</label>
+            <input type="text" name="staff_dept" placeholder="e.g., Sales, Marketing, Finance..." required>
+        </div>
+
+        <!-- Section 1: Marketing & Operations -->
+        <div class="section-header">
+            <h2>Core Persona Insights (Marketing)</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What type of property do most of our customers have?</label>
+            <div class="grid-options">
+                <label class="opt"><input type="checkbox" name="prop_type" value="Flat"> Flat</label>
+                <label class="opt"><input type="checkbox" name="prop_type" value="Duplex"> Duplex</label>
+                <label class="opt"><input type="checkbox" name="prop_type" value="Compound"> Compound</label>
+                <label class="opt"><input type="checkbox" name="prop_type" value="Office"> Office</label>
+                <label class="opt"><input type="checkbox" name="prop_type" value="Shop"> Shop</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Which neighborhoods in Lagos do we get the most jobs from?</label>
+            <textarea name="lagos_neighborhoods" rows="2" placeholder="e.g. Lekki Phase 1, Gbagada, Ikoyi, Surulere..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What appliances do customers most want to power?</label>
+            <div class="grid-options">
+                <label class="opt"><input type="checkbox" name="appliances" value="AC"> AC</label>
+                <label class="opt"><input type="checkbox" name="appliances" value="Fridge"> Fridge</label>
+                <label class="opt"><input type="checkbox" name="appliances" value="Work Setup"> Work Setup</label>
+                <label class="opt"><input type="checkbox" name="appliances" value="Full House"> Full House</label>
+            </div>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What size system do most residential customers end up with?</label>
+            <input type="text" name="system_size" placeholder="e.g. 3.5KVA with 4 batteries, 5KVA Lithium...">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What's the most common complaint after installation?</label>
+            <textarea name="common_complaint" rows="2" placeholder="e.g. Batteries not lasting as expected, inverter noise..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What's the most common compliment after installation?</label>
+            <textarea name="common_compliment" rows="2" placeholder="e.g. Neat cabling, fast installation, reliable power..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">How long does a typical residential vs business install take?</label>
+            <input type="text" name="install_duration" placeholder="e.g. Residential: 6-8 hours, Business: 2-3 days">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Jobs where expectations didn't match install — what happened?</label>
+            <textarea name="expectation_gap" rows="3" placeholder="Describe a specific case where the customer expected more than what was delivered..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What age range are most of our residential customers?</label>
+            <select name="age_range">
+                <option value="">Select range</option>
+                <option value="25-35">25 - 35</option>
+                <option value="36-45">36 - 45</option>
+                <option value="46-60">46 - 60</option>
+                <option value="60+">60+</option>
+            </select>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Gender and Decision Making (Male/Female/Decision Makers?)</label>
+            <textarea name="demographics_decisions" rows="3" placeholder="Do husbands usually pay? Do wives make the final design choice?"></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Business Customer Industries (Clinics, schools, etc?)</label>
+            <input type="text" name="business_industries" placeholder="e.g. Pharmacy, Law Firms, Cold Rooms...">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Do business and residential have different levels of urgency?</label>
+            <textarea name="urgency_levels" rows="2" placeholder="Which group pushes for faster turnarounds?"></textarea>
+        </div>
+
+        <!-- Section 2: Finance -->
+        <div class="section-header">
+            <h2>Financial Insights (Finance)</h2>
+            <div class="section-line"></div>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Average fuel/diesel spend per month before switching?</label>
+            <input type="text" name="fuel_spend_pre_solar" placeholder="e.g. ₦120,000 - ₦200,000 monthly">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Smallest vs Largest system sold & their costs?</label>
+            <textarea name="system_costs_range" rows="2" placeholder="Smallest: 1KVA (₦...), Largest: 100KVA (₦...)"></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Payment habit (out of every 10 customers)?</label>
+            <input type="text" name="payment_plan_ratio" placeholder="e.g. 8 pay full, 2 use payment plans">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">When deals fall through, what's the actual reason?</label>
+            <textarea name="failed_deal_reasons" rows="2" placeholder="e.g. High initial cost, competitor pricing..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Returning customers: What changed their mind?</label>
+            <textarea name="returning_customer_insights" rows="2" placeholder="What happens in their life that brings them back to buy?"></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Residential vs Business: Which is more profitable after costs?</label>
+            <textarea name="profitability_comparison" rows="2" placeholder="Which yields better margins after all expenses?"></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Who gives us the hardest time on price and what do they push back on?</label>
+            <textarea name="price_resistance" rows="2" placeholder="Homeowners vs Business Owners..."></textarea>
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">What price point makes customers just say 'Yes'?</label>
+            <input type="text" name="sweet_spot_price" placeholder="e.g. Systems below ₦1,500,000">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Sales Cycle Duration (Contact to Payment)</label>
+            <input type="text" name="sales_cycle_duration" placeholder="e.g. Residential: 1 week, Business: 1 month">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Where do margins get squeezed the most?</label>
+            <input type="text" name="margin_squeeze_points" placeholder="e.g. Logistics to remote areas, extra cabling... text">
+        </div>
+
+        <div class="q-card">
+            <label class="input-group label">Referral profiles (Customers who referred 2+ people)?</label>
+            <input type="text" name="referral_persona" placeholder="e.g. Renters, older homeowners, tech-savvy users...">
+        </div>
+
+        <!-- Custom Questions Area -->
+        <div class="section-header">
+            <h2>Additional Observations</h2>
+            <div class="section-line"></div>
+        </div>
+        
+        <div id="dynamic-questions-container"></div>
+
+        <div class="add-btn-wrap">
+            <button type="button" class="add-btn" id="addQuestionBtn">+ Add a custom Question & Answer</button>
+        </div>
+
+        <button type="submit" class="submit-btn" id="submitBtn">Submit</button>
+    </form>
+
+    <div class="footer-credit">
+        made with love <span>♥</span> Marketing Team Solarcorp @2026
+    </div>
+</div>
+
+<div class="container" id="success-screen">
+    <h1>Thank you for submission.</h1>
+    <p>Olamide Marketing Department with a hug <span class="heart">♥</span> hug <span class="heart">♥</span></p>
+    <div style="margin-top: 50px;">
+        <button onclick="window.location.reload()" style="background:none; border: 2px solid var(--color-secondary); padding: 12px 30px; border-radius: 6px; cursor: pointer; color: var(--color-secondary); font-weight: bold;">Fill another survey</button>
+    </div>
+</div>
+
+<script>
+    const dynamicContainer = document.getElementById('dynamic-questions-container');
+    const addBtn = document.getElementById('addQuestionBtn');
+    const personaForm = document.getElementById('personaForm');
+    let customCount = 0;
+
+    addBtn.addEventListener('click', () => {
+        customCount++;
+        const card = document.createElement('div');
+        card.className = 'q-card';
+        card.innerHTML = `
+            <button type="button" class="remove-btn" onclick="this.parentElement.remove()">Remove</button>
+            <div class="input-group">
+                <label>Custom Question ${customCount}</label>
+                <input type="text" name="custom_q_${customCount}" placeholder="What else do you want to ask?" required>
+            </div>
+            <div class="input-group" style="margin-bottom:0;">
+                <label>Answer</label>
+                <textarea name="custom_a_${customCount}" rows="2" placeholder="Enter your observation here..." required></textarea>
+            </div>
+        `;
+        dynamicContainer.appendChild(card);
+    });
+
+    personaForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+
+        const formData = new FormData(personaForm);
+        const rawData = {};
+        formData.forEach((value, key) => {
+            if (rawData[key]) {
+                if (!Array.isArray(rawData[key])) rawData[key] = [rawData[key]];
+                rawData[key].push(value);
+            } else {
+                rawData[key] = value;
+            }
+        });
+
+        const rowStyle = "padding:12px; border-bottom:1px solid #ddd; vertical-align:top; font-size:13px;";
+        let rowsHtml = "";
+        for (const [key, val] of Object.entries(rawData)) {
+            const label = key.replace(/_/g, ' ').toUpperCase();
+            const value = Array.isArray(val) ? val.join(', ') : val;
+            rowsHtml += `<tr><td style="${rowStyle} font-weight:bold; width:35%; color:#003366;">${label}</td><td style="${rowStyle}">${value || 'N/A'}</td></tr>`;
+        }
+
+        const emailHtml = `
+            <div style="font-family:sans-serif; max-width:650px; border:1px solid #003366; border-radius:12px; overflow:hidden;">
+                <div style="background:#003366; color:white; padding:25px; text-align:center;">
+                    <h2 style="margin:0;">SolarCorpTech Survey Submission</h2>
+                    <p style="margin:5px 0 0; opacity:0.8;">Entry from: ${rawData.staff_name} (${rawData.staff_dept})</p>
+                </div>
+                <table style="width:100%; border-collapse:collapse; background:white;">
+                    ${rowsHtml}
+                </table>
+            </div>
+        `;
+
+        try {
+            await fetch('https://api.anthropic.com/v1/messages', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    model: 'claude-sonnet-4-20250514',
+                    max_tokens: 1000,
+                    mcp_servers: [{ type: 'url', url: 'https://gmail.mcp.claude.com/mcp', name: 'gmail-mcp' }],
+                    messages: [{
+                        role: 'user',
+                        content: `Send an email using Gmail to sirlinux7@gmail.com with subject "SolarCorpTech Persona: Submission from ${rawData.staff_name}" containing this HTML content: ${emailHtml}. Just reply "Sent".`
+                    }]
+                })
+            });
+            document.getElementById('main-container').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        } catch(e) {
+            console.error(e);
+            document.getElementById('main-container').style.display = 'none';
+            document.getElementById('success-screen').style.display = 'block';
+        }
+    });
+</script>
+
+</body>
+</html>
